@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- PANTALLA DE LOGIN (Visible por defecto) -->
@@ -16,8 +18,10 @@
         <div class="title-bar" style="position: absolute; top: 0; left: 0; width: 100%; background: transparent;">
             <div class="title-logo"></div>
             <div class="title-controls">
-                <div class="win-btn" id="min-btn-login" onclick="ipcRenderer.send('minimize-window')"><i class="fa-solid fa-minus"></i></div>
-                <div class="win-btn win-close" id="close-btn-login" onclick="ipcRenderer.send('close-window')"><i class="fa-solid fa-xmark"></i></div>
+                <div class="win-btn" id="min-btn-login" onclick="ipcRenderer.send('minimize-window')"><i
+                        class="fa-solid fa-minus"></i></div>
+                <div class="win-btn win-close" id="close-btn-login" onclick="ipcRenderer.send('close-window')"><i
+                        class="fa-solid fa-xmark"></i></div>
             </div>
         </div>
 
@@ -27,7 +31,7 @@
                 <h1 style="margin: 10px 0; font-size: 24px; color: var(--primary-color);">Nutrición</h1>
                 <p style="font-size: 14px; color: var(--text-muted);">Gestiona tus pacientes</p>
             </div>
-            
+
             <div class="form-group" style="text-align: left;">
                 <label>Correo Electrónico</label>
                 <input type="email" id="auth-email" class="form-control" placeholder="usuario@email.com">
@@ -36,33 +40,43 @@
                 <label>Contraseña</label>
                 <input type="password" id="auth-password" class="form-control" placeholder="******">
             </div>
-            
+
             <div style="display: flex; gap: 10px; margin-top: 20px;">
                 <button class="btn-primary" onclick="appAuth.login()">Iniciar Sesión</button>
                 <button class="btn-secondary" onclick="appAuth.register()">Registrarse</button>
+                <p style="margin-top: 15px;">
+                    <a href="#" onclick="appAuth.resetPassword()"
+                        style="color: var(--primary-color); font-size: 12px; text-decoration: none;">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </p>
             </div>
-            
-            <p id="auth-error" class="hidden" style="color: var(--danger-color); margin-top: 15px; font-size: 13px;"></p>
+
+            <p id="auth-error" class="hidden" style="color: var(--danger-color); margin-top: 15px; font-size: 13px;">
+            </p>
         </div>
     </section>
 
     <!-- PANTALLA DE CARGA -->
     <div id="loading-screen" class="modal-overlay hidden" style="z-index: 6000;">
-        <div style="color: white; font-size: 20px; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 15px;">
+        <div
+            style="color: white; font-size: 20px; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 15px;">
             <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 40px;"></i>
             <span>Conectando con la nube...</span>
         </div>
     </div>
 
     <!-- APP PRINCIPAL (Oculta hasta loguearse) -->
-    <div id="main-app" class="hidden h-screen flex flex-col" style="height: 100vh; display: flex; flex-direction: column;">
-        
+    <div id="main-app" class="hidden h-screen flex flex-col"
+        style="height: 100vh; display: flex; flex-direction: column;">
+
         <!-- BARRA SUPERIOR -->
         <header class="title-bar">
             <div class="title-logo">
                 <i class="fa-solid fa-leaf"></i>
                 <span>NutriTrack</span>
-                <span id="user-display" style="font-size: 11px; opacity: 0.8; margin-left: 10px; font-weight: normal; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px;"></span>
+                <span id="user-display"
+                    style="font-size: 11px; opacity: 0.8; margin-left: 10px; font-weight: normal; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px;"></span>
             </div>
 
             <div class="title-controls">
@@ -70,14 +84,15 @@
                 <div class="win-btn" id="update-btn" title="Buscar Actualizaciones" onclick="app.checkForUpdates()">
                     <i class="fa-solid fa-rotate"></i>
                 </div>
-                
+
                 <!-- Modo Nocturno -->
                 <div class="win-btn" id="theme-btn" title="Modo Nocturno">
                     <i class="fa-solid fa-moon"></i>
                 </div>
 
                 <!-- Logout -->
-                <div class="win-btn" onclick="appAuth.logout()" title="Cerrar Sesión" style="background: rgba(239, 68, 68, 0.2);">
+                <div class="win-btn" onclick="appAuth.logout()" title="Cerrar Sesión"
+                    style="background: rgba(239, 68, 68, 0.2);">
                     <i class="fa-solid fa-right-from-bracket"></i>
                 </div>
 
@@ -122,34 +137,46 @@
 
             <!-- AREA DE CONTENIDO -->
             <main class="main-content" id="main-area">
-                
+
                 <!-- 1. HISTORIA CLINICA -->
                 <section id="historia" class="content-section" style="display: block;">
-                    <h2 class="section-title"><i class="fa-solid fa-clipboard-user" style="color: var(--primary-color);"></i> Historia Clínica</h2>
-                    
+                    <h2 class="section-title"><i class="fa-solid fa-clipboard-user"
+                            style="color: var(--primary-color);"></i> Historia Clínica</h2>
+
                     <div class="grid-2">
                         <div class="col-left">
                             <div class="card">
                                 <div class="card-title">Datos Personales</div>
                                 <div class="grid-2">
-                                    <div class="form-group"><label>Nombre y Apellido</label><input type="text" id="hc-nombre" class="form-control" placeholder="Ej. Juan Pérez"></div>
-                                    <div class="form-group"><label>DNI</label><input type="text" id="hc-dni" class="form-control" placeholder="Ej. 12345678"></div>
+                                    <div class="form-group"><label>Nombre y Apellido</label><input type="text"
+                                            id="hc-nombre" class="form-control" placeholder="Ej. Juan Pérez"></div>
+                                    <div class="form-group"><label>DNI</label><input type="text" id="hc-dni"
+                                            class="form-control" placeholder="Ej. 12345678"></div>
                                 </div>
                                 <div class="grid-3">
-                                    <div class="form-group"><label>Fecha Nac.</label><input type="date" id="hc-nacimiento" class="form-control" onchange="app.calculateAge()"></div>
-                                    <div class="form-group"><label>Edad</label><input type="number" id="hc-edad" class="form-control"></div>
+                                    <div class="form-group"><label>Fecha Nac.</label><input type="date"
+                                            id="hc-nacimiento" class="form-control" onchange="app.calculateAge()"></div>
+                                    <div class="form-group"><label>Edad</label><input type="number" id="hc-edad"
+                                            class="form-control"></div>
                                     <div class="form-group"><label>Género</label>
                                         <select id="hc-genero" class="form-control">
-                                            <option value="male">Masculino</option><option value="female">Femenino</option><option value="non-binary">No binario</option><option value="other">Otro</option>
+                                            <option value="male">Masculino</option>
+                                            <option value="female">Femenino</option>
+                                            <option value="non-binary">No binario</option>
+                                            <option value="other">Otro</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group"><label>Localidad</label><input type="text" id="hc-localidad" class="form-control"></div>
+                                <div class="form-group"><label>Localidad</label><input type="text" id="hc-localidad"
+                                        class="form-control"></div>
                                 <div class="grid-2">
-                                    <div class="form-group"><label>Peso (Reportado)</label><input type="number" id="hc-peso" class="form-control"></div>
-                                    <div class="form-group"><label>Talla (cm)</label><input type="number" id="hc-talla" class="form-control"></div>
+                                    <div class="form-group"><label>Peso (Reportado)</label><input type="number"
+                                            id="hc-peso" class="form-control"></div>
+                                    <div class="form-group"><label>Talla (cm)</label><input type="number" id="hc-talla"
+                                            class="form-control"></div>
                                 </div>
-                                <div class="form-group"><label>Motivo de Consulta</label><textarea id="hc-motivo" class="form-control auto-expand"></textarea></div>
+                                <div class="form-group"><label>Motivo de Consulta</label><textarea id="hc-motivo"
+                                        class="form-control auto-expand"></textarea></div>
                             </div>
                             <div class="card">
                                 <div class="card-title">Objetivos</div>
@@ -157,14 +184,23 @@
                             </div>
                             <div class="card">
                                 <div class="card-title">Actividad Física</div>
-                                <div class="form-group"><label>Descripción</label><textarea id="hc-actividad-desc" class="form-control auto-expand"></textarea></div>
+                                <div class="form-group"><label>Descripción</label><textarea id="hc-actividad-desc"
+                                        class="form-control auto-expand"></textarea></div>
                                 <div class="form-group">
                                     <label>Nivel de Intensidad</label>
                                     <div class="activity-selector">
-                                        <button type="button" class="activity-btn" data-val="sedentario" onclick="app.setActivity(this)"><i class="fa-solid fa-couch"></i><span>Sedentario</span></button>
-                                        <button type="button" class="activity-btn active" data-val="ligero" onclick="app.setActivity(this)"><i class="fa-solid fa-person-walking"></i><span>Ligero</span></button>
-                                        <button type="button" class="activity-btn" data-val="moderado" onclick="app.setActivity(this)"><i class="fa-solid fa-person-running"></i><span>Moderado</span></button>
-                                        <button type="button" class="activity-btn" data-val="intenso" onclick="app.setActivity(this)"><i class="fa-solid fa-dumbbell"></i><span>Intenso</span></button>
+                                        <button type="button" class="activity-btn" data-val="sedentario"
+                                            onclick="app.setActivity(this)"><i
+                                                class="fa-solid fa-couch"></i><span>Sedentario</span></button>
+                                        <button type="button" class="activity-btn active" data-val="ligero"
+                                            onclick="app.setActivity(this)"><i
+                                                class="fa-solid fa-person-walking"></i><span>Ligero</span></button>
+                                        <button type="button" class="activity-btn" data-val="moderado"
+                                            onclick="app.setActivity(this)"><i
+                                                class="fa-solid fa-person-running"></i><span>Moderado</span></button>
+                                        <button type="button" class="activity-btn" data-val="intenso"
+                                            onclick="app.setActivity(this)"><i
+                                                class="fa-solid fa-dumbbell"></i><span>Intenso</span></button>
                                     </div>
                                     <input type="hidden" id="hc-actividad" value="ligero">
                                 </div>
@@ -172,19 +208,27 @@
                         </div>
                         <div class="col-right">
                             <div class="card">
-                                <div class="card-title"><i class="fa-solid fa-heart-pulse text-danger"></i> Antecedentes Médicos</div>
-                                <div class="form-group"><label>Familiares</label><textarea id="hc-familiares" class="form-control auto-expand"></textarea></div>
-                                <div class="form-group"><label>Enfermedades</label><textarea id="hc-enfermedades" class="form-control auto-expand"></textarea></div>
-                                <div class="form-group"><label>Medicación</label><textarea id="hc-medicacion" class="form-control auto-expand"></textarea></div>
+                                <div class="card-title"><i class="fa-solid fa-heart-pulse text-danger"></i> Antecedentes
+                                    Médicos</div>
+                                <div class="form-group"><label>Familiares</label><textarea id="hc-familiares"
+                                        class="form-control auto-expand"></textarea></div>
+                                <div class="form-group"><label>Enfermedades</label><textarea id="hc-enfermedades"
+                                        class="form-control auto-expand"></textarea></div>
+                                <div class="form-group"><label>Medicación</label><textarea id="hc-medicacion"
+                                        class="form-control auto-expand"></textarea></div>
                                 <div class="grid-2">
-                                    <div class="form-group"><label>Alergias</label><textarea id="hc-alergias" class="form-control auto-expand"></textarea></div>
-                                    <div class="form-group"><label>Síntomas</label><textarea id="hc-sintomas" class="form-control auto-expand"></textarea></div>
+                                    <div class="form-group"><label>Alergias</label><textarea id="hc-alergias"
+                                            class="form-control auto-expand"></textarea></div>
+                                    <div class="form-group"><label>Síntomas</label><textarea id="hc-sintomas"
+                                            class="form-control auto-expand"></textarea></div>
                                 </div>
                             </div>
                             <div class="card">
                                 <div class="card-title">Anamnesis Alimentaria</div>
-                                <div class="form-group"><label>Observaciones</label><textarea id="hc-observaciones" class="form-control auto-expand"></textarea></div>
-                                <div class="form-group"><label>Recordatorio 24h</label><textarea id="hc-recordatorio" class="form-control auto-expand" style="min-height: 100px;"></textarea></div>
+                                <div class="form-group"><label>Observaciones</label><textarea id="hc-observaciones"
+                                        class="form-control auto-expand"></textarea></div>
+                                <div class="form-group"><label>Recordatorio 24h</label><textarea id="hc-recordatorio"
+                                        class="form-control auto-expand" style="min-height: 100px;"></textarea></div>
                             </div>
                         </div>
                     </div>
@@ -193,35 +237,50 @@
                 <!-- 2. ANTROPOMETRIA -->
                 <section id="antropometria" class="content-section hidden">
                     <div class="section-header">
-                        <h2 class="section-title"><i class="fa-solid fa-weight-scale" style="color: var(--primary-color);"></i> Antropometría</h2>
+                        <h2 class="section-title"><i class="fa-solid fa-weight-scale"
+                                style="color: var(--primary-color);"></i> Antropometría</h2>
                         <span class="date-badge" id="date-display">Hoy</span>
                     </div>
                     <form id="antro-form">
                         <div class="grid-3">
                             <div class="card">
                                 <div class="card-title">Básicos</div>
-                                <div class="form-group"><label>Peso (kg)</label><input type="number" step="any" id="peso" class="form-control input-xl"></div>
-                                <div class="form-group"><label>Talla (cm)</label><input type="number" id="talla" class="form-control input-xl"></div>
+                                <div class="form-group"><label>Peso (kg)</label><input type="number" step="any"
+                                        id="peso" class="form-control input-xl"></div>
+                                <div class="form-group"><label>Talla (cm)</label><input type="number" id="talla"
+                                        class="form-control input-xl"></div>
                                 <div class="imc-box">
                                     <div style="font-size:10px;font-weight:bold;margin-bottom:5px;">IMC</div>
                                     <div id="result-imc" class="imc-value">--</div>
-                                    <div id="result-imc-class" style="font-size:12px;font-weight:bold;margin-top:4px;">Pendiente</div>
+                                    <div id="result-imc-class" style="font-size:12px;font-weight:bold;margin-top:4px;">
+                                        Pendiente</div>
                                 </div>
                             </div>
                             <div class="card">
                                 <div class="card-title">Pliegues (mm)</div>
-                                <div class="pliegue-item"><label>Tríceps</label><input type="number" id="p-triceps" class="form-control pliegue-input"></div>
-                                <div class="pliegue-item"><label>Subescapular</label><input type="number" id="p-subescapular" class="form-control pliegue-input"></div>
-                                <div class="pliegue-item"><label>Bíceps</label><input type="number" id="p-biceps" class="form-control pliegue-input"></div>
-                                <div class="pliegue-item"><label>Suprailiaco</label><input type="number" id="p-suprailiaco" class="form-control pliegue-input"></div>
+                                <div class="pliegue-item"><label>Tríceps</label><input type="number" id="p-triceps"
+                                        class="form-control pliegue-input"></div>
+                                <div class="pliegue-item"><label>Subescapular</label><input type="number"
+                                        id="p-subescapular" class="form-control pliegue-input"></div>
+                                <div class="pliegue-item"><label>Bíceps</label><input type="number" id="p-biceps"
+                                        class="form-control pliegue-input"></div>
+                                <div class="pliegue-item"><label>Suprailiaco</label><input type="number"
+                                        id="p-suprailiaco" class="form-control pliegue-input"></div>
                             </div>
                             <div class="card">
                                 <div class="card-title">Perímetros (cm)</div>
-                                <div class="form-group"><label>Cintura</label><input type="number" id="c-cintura" class="form-control"></div>
-                                <div class="form-group"><label>Cadera</label><input type="number" id="c-cadera" class="form-control"></div>
-                                <div style="margin-top:24px;border-top:1px dashed var(--border-color);padding-top:16px;">
-                                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;font-weight:bold;">ICC</span><span id="result-icc" style="font-weight:bold;">--</span></div>
-                                    <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;font-weight:bold;">% Grasa</span><span id="result-fat" style="font-weight:bold;color:var(--primary-color);">--%</span></div>
+                                <div class="form-group"><label>Cintura</label><input type="number" id="c-cintura"
+                                        class="form-control"></div>
+                                <div class="form-group"><label>Cadera</label><input type="number" id="c-cadera"
+                                        class="form-control"></div>
+                                <div
+                                    style="margin-top:24px;border-top:1px dashed var(--border-color);padding-top:16px;">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span
+                                            style="font-size:12px;font-weight:bold;">ICC</span><span id="result-icc"
+                                            style="font-weight:bold;">--</span></div>
+                                    <div style="display:flex;justify-content:space-between;"><span
+                                            style="font-size:12px;font-weight:bold;">% Grasa</span><span id="result-fat"
+                                            style="font-weight:bold;color:var(--primary-color);">--%</span></div>
                                 </div>
                             </div>
                         </div>
@@ -230,15 +289,31 @@
 
                 <!-- 3. PANEL EVOLUCION -->
                 <section id="panel" class="content-section hidden">
-                    <h2 class="section-title"><i class="fa-solid fa-chart-line" style="color: var(--primary-color);"></i> Panel de Evolución</h2>
+                    <h2 class="section-title"><i class="fa-solid fa-chart-line"
+                            style="color: var(--primary-color);"></i> Panel de Evolución</h2>
                     <div class="grid-3" style="margin-bottom: 24px;">
-                        <div class="kpi-card"><div class="kpi-title">Peso Inicial</div><div class="kpi-value" id="val-peso-inicial">--</div></div>
-                        <div class="kpi-card"><div class="kpi-title">Peso Actual</div><div class="kpi-value blue" id="val-peso-actual">--</div></div>
-                        <div class="kpi-card"><div class="kpi-title">Cambio Total</div><div class="kpi-value" id="val-cambio-total">--</div></div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Peso Inicial</div>
+                            <div class="kpi-value" id="val-peso-inicial">--</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Peso Actual</div>
+                            <div class="kpi-value blue" id="val-peso-actual">--</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Cambio Total</div>
+                            <div class="kpi-value" id="val-cambio-total">--</div>
+                        </div>
                     </div>
                     <div class="grid-2">
-                        <div class="card"><div class="card-title">Evolución Peso</div><div class="chart-container"><canvas id="weightChart"></canvas></div></div>
-                        <div class="card"><div class="card-title">Composición %</div><div class="chart-container"><canvas id="fatChart"></canvas></div></div>
+                        <div class="card">
+                            <div class="card-title">Evolución Peso</div>
+                            <div class="chart-container"><canvas id="weightChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Composición %</div>
+                            <div class="chart-container"><canvas id="fatChart"></canvas></div>
+                        </div>
                     </div>
                 </section>
             </main>
@@ -246,23 +321,32 @@
     </div>
 
     <!-- UPDATE NOTIFICATION -->
-    <div id="update-notification" class="hidden" style="position:fixed;bottom:20px;right:20px;background:var(--success-color);color:white;padding:15px;border-radius:8px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1);z-index:7000;display:flex;gap:15px;align-items:center;">
+    <div id="update-notification" class="hidden"
+        style="position:fixed;bottom:20px;right:20px;background:var(--success-color);color:white;padding:15px;border-radius:8px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1);z-index:7000;display:flex;gap:15px;align-items:center;">
         <div>
             <div style="font-weight:bold;margin-bottom:5px;">Actualización descargada</div>
             <div style="font-size:12px;">Se instalará al reiniciar.</div>
         </div>
-        <button onclick="app.restartApp()" style="background:white;color:var(--success-color);border:none;padding:8px 12px;border-radius:4px;font-weight:bold;cursor:pointer;">Reiniciar</button>
-        <button onclick="document.getElementById('update-notification').classList.add('hidden')" style="background:transparent;border:1px solid white;color:white;padding:8px;border-radius:4px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+        <button onclick="app.restartApp()"
+            style="background:white;color:var(--success-color);border:none;padding:8px 12px;border-radius:4px;font-weight:bold;cursor:pointer;">Reiniciar</button>
+        <button onclick="document.getElementById('update-notification').classList.add('hidden')"
+            style="background:transparent;border:1px solid white;color:white;padding:8px;border-radius:4px;cursor:pointer;"><i
+                class="fa-solid fa-xmark"></i></button>
     </div>
 
     <!-- MODAL PACIENTES -->
     <div id="patient-modal" class="modal-overlay">
         <div class="modal-container">
-            <div class="modal-header"><div class="modal-title">Pacientes</div><div class="modal-close" onclick="app.closePatientModal()"><i class="fa-solid fa-xmark"></i></div></div>
+            <div class="modal-header">
+                <div class="modal-title">Pacientes</div>
+                <div class="modal-close" onclick="app.closePatientModal()"><i class="fa-solid fa-xmark"></i></div>
+            </div>
             <div class="modal-body">
                 <div class="search-bar">
-                    <input type="text" id="patient-search" class="form-control" placeholder="Buscar por Nombre o DNI..." onkeyup="app.filterPatients()">
-                    <button class="btn-primary" style="width:auto;" onclick="app.createNewPatient()"><i class="fa-solid fa-plus"></i> Nuevo</button>
+                    <input type="text" id="patient-search" class="form-control" placeholder="Buscar por Nombre o DNI..."
+                        onkeyup="app.filterPatients()">
+                    <button class="btn-primary" style="width:auto;" onclick="app.createNewPatient()"><i
+                            class="fa-solid fa-plus"></i> Nuevo</button>
                 </div>
                 <div class="patient-list" id="patient-list-container"></div>
             </div>
@@ -272,14 +356,21 @@
     <!-- MODAL HISTORIAL -->
     <div id="history-modal" class="modal-overlay">
         <div class="modal-container" style="width: 400px;">
-            <div class="modal-header"><div class="modal-title" id="history-modal-title">Registro Histórico</div><div class="modal-close" onclick="app.closeHistoryModal()"><i class="fa-solid fa-xmark"></i></div></div>
+            <div class="modal-header">
+                <div class="modal-title" id="history-modal-title">Registro Histórico</div>
+                <div class="modal-close" onclick="app.closeHistoryModal()"><i class="fa-solid fa-xmark"></i></div>
+            </div>
             <div class="modal-body">
-                <div class="form-group"><label>Fecha</label><input type="date" id="hist-date" class="form-control"></div>
-                <div class="grid-2">
-                    <div class="form-group"><label>Peso</label><input type="number" step="any" id="hist-weight" class="form-control"></div>
-                    <div class="form-group"><label>% Grasa</label><input type="number" step="any" id="hist-fat" class="form-control"></div>
+                <div class="form-group"><label>Fecha</label><input type="date" id="hist-date" class="form-control">
                 </div>
-                <div class="form-group"><label>Talla</label><input type="number" step="any" id="hist-talla" class="form-control"></div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Peso</label><input type="number" step="any" id="hist-weight"
+                            class="form-control"></div>
+                    <div class="form-group"><label>% Grasa</label><input type="number" step="any" id="hist-fat"
+                            class="form-control"></div>
+                </div>
+                <div class="form-group"><label>Talla</label><input type="number" step="any" id="hist-talla"
+                        class="form-control"></div>
                 <button class="btn-primary" onclick="app.saveManualHistory()">Guardar</button>
             </div>
         </div>
@@ -288,13 +379,21 @@
     <!-- MODAL DIALOGOS -->
     <div id="dialog-modal" class="modal-overlay" style="z-index:9999;">
         <div class="modal-container" style="width:380px;text-align:center;padding-bottom:20px;">
-            <div class="modal-header" style="justify-content:center;border:none;padding-top:24px;"><div class="modal-title" id="dialog-title">Mensaje</div></div>
-            <div class="modal-body" style="padding-top:0;"><p id="dialog-message">...</p><div style="display:flex;gap:12px;justify-content:center;"><button id="dialog-cancel" class="btn-secondary" style="min-width:100px;">Cancelar</button><button id="dialog-confirm" class="btn-primary" style="min-width:100px;">Aceptar</button></div></div>
+            <div class="modal-header" style="justify-content:center;border:none;padding-top:24px;">
+                <div class="modal-title" id="dialog-title">Mensaje</div>
+            </div>
+            <div class="modal-body" style="padding-top:0;">
+                <p id="dialog-message">...</p>
+                <div style="display:flex;gap:12px;justify-content:center;"><button id="dialog-cancel"
+                        class="btn-secondary" style="min-width:100px;">Cancelar</button><button id="dialog-confirm"
+                        class="btn-primary" style="min-width:100px;">Aceptar</button></div>
+            </div>
         </div>
     </div>
 
     <div id="toast">Notificación</div>
-    
+
     <script src="renderer.js"></script>
 </body>
+
 </html>

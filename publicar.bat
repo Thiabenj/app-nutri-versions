@@ -3,7 +3,7 @@ title Publicando NutriTrack Pro...
 color 0A
 
 echo ========================================================
-echo      PUBLICADOR AUTOMATICO DE NUTRITRACK
+echo      PUBLICADOR AUTOMATICO DE APP NUTRICION
 echo ========================================================
 echo.
 echo [IMPORTANTE] Antes de seguir:

@@ -1,0 +1,45 @@
+{
+  "name": "antro-app",
+  "version": "1.0.1",
+  "description": "App de Nutrición",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "deploy": "electron-builder --win --publish always"
+  },
+  "author": "Thiago",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "electron-log": "^5.1.0",
+    "@supabase/supabase-js": "^2.39.0"
+  },
+  "build": {
+    "appId": "com.nutricion.pro",
+    "productName": "Nutrición",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Thiabenj",
+        "repo": "app-nutri-versions"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": true
+    }
+  }
+}
